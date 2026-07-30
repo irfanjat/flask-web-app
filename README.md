@@ -2,7 +2,7 @@
 
 A containerized Flask web application for managing coffee shop orders, built to demonstrate DevOps practices including containerization, CI/CD readiness, and infrastructure as code.
 
-## 🛠 Tech Stack
+## 🛠  Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
