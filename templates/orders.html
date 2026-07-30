@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - Irfan's Coffee Shop</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c1810 0%, #4a2c1a 100%);
+            color: #f5e6d3;
+            min-height: 100vh;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+        header {
+            text-align: center;
+            padding: 2rem 0;
+            border-bottom: 2px solid #8b6914;
+            margin-bottom: 2rem;
+        }
+        header h1 { font-size: 2rem; color: #d4a574; }
+        nav {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        nav a {
+            color: #d4a574;
+            text-decoration: none;
+            margin: 0 1rem;
+            font-size: 1.1rem;
+            padding: 0.5rem 1.5rem;
+            border: 1px solid #8b6914;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        nav a:hover { background: #8b6914; color: #fff; }
+        .order-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid #5a3d2b;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: border-color 0.3s;
+        }
+        .order-card:hover { border-color: #8b6914; }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        .order-header h3 { color: #d4a574; }
+        .status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+        .status.pending { background: #5a4a1a; color: #ffd54f; }
+        .status.completed { background: #1a4a1a; color: #8bc34a; }
+        .order-items { margin: 0.5rem 0; color: #b8957a; }
+        .order-total { font-size: 1.2rem; color: #c9a84c; }
+        .order-time { font-size: 0.85rem; color: #7a6a5a; }
+        .complete-btn {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: #2d6b2d;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+        .complete-btn:hover { background: #3a8a3a; }
+        .no-orders {
+            text-align: center;
+            padding: 3rem;
+            color: #7a6a5a;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Order History</h1>
+        </header>
+        <nav>
+            <a href="/">Menu</a>
+            <a href="/order">Place Order</a>
+            <a href="/orders">View Orders</a>
+        </nav>
+        {% if orders %}
+            {% for order in orders %}
+            <div class="order-card">
+                <div class="order-header">
+                    <h3>{{ order.customer }}</h3>
+                    <span class="status {{ order.status }}">{{ order.status }}</span>
+                </div>
+                <div class="order-items">
+                    Items: {{ order.items | join(', ') }}
+                </div>
+                <div class="order-total">Total: ${{ "%.2f"|format(order.total) }}</div>
+                <div class="order-time">{{ order.timestamp }}</div>
+                {% if order.status == 'pending' %}
+                    <a href="/complete/{{ order.id }}" class="complete-btn">Mark Complete</a>
+                {% endif %}
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-orders">No orders yet. Be the first! ☕</div>
+        {% endif %}
+    </div>
+</body>
+</html>

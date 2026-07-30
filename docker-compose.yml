@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    container_name: coffee-shop
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - PORT=5000
+    volumes:
+      - orders_data:/app
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    user: "1000:1000"
+
+volumes:
+  orders_data:
