@@ -10,7 +10,7 @@ app.secret_key = 'irfan-coffee-secret-key-2024'
 DATA_FILE = 'orders.json'
 
 MENU = {
-    'Espresso': 3.50,
+    'Espresso': 3.55,
     'Latte': 4.50,
     'Cappuccino': 4.00,
     'Mocha': 5.00,
