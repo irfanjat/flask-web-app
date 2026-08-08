@@ -30,7 +30,7 @@ A containerized Flask web application for managing coffee shop orders, built to 
 
 ## 🚀 Quick Start
 
-### Run locally
+### Run locally!
 
 ```bash
 pip install -r requirements.txt
